@@ -1,0 +1,16 @@
+{
+  "name": "scaling",
+  "version": "1.0.0",
+  "description": "- You have two options ; - vertical and horizontal scaling #### How to do vertical scaling? - In nodejs vertical scaling is hard and also JS is single threaded its really hard to scale it  - but you can do it using worker which uses multiple thread  - But this is not good approach to scale a Nodejs server.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
