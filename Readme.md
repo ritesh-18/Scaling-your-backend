@@ -86,5 +86,83 @@ And there are much more reason.
     Not required by On-Demand customers
 
     These machines belong to AWS, but they are idle at the moment.
-```
+   ```
 - This spot machines are not relaible, generally companies dont use this machines (bcoz of having no reliablilty).
+
+
+
+
+
+### Lets talk about Indexing ,  Sharding , Normalization
+- Indexing is a crucial technique in database management that significantly improves query performance. This section will guide you through the process of creating a PostgreSQL database, inserting dummy data, and observing the impact of indexing on query performance.
+
+![alt text](image.png)
+
+- Create two table user and posts
+```
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    name VARCHAR(255)
+);
+
+CREATE TABLE posts (
+    post_id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    image VARCHAR(255),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+
+```
+
+- Insert dummy data 
+```
+DO $$
+DECLARE
+    returned_user_id INT;
+BEGIN
+    -- Insert 5 users
+    FOR i IN 1..5 LOOP
+        INSERT INTO users (email, password, name) VALUES
+        ('user'||i||'@example.com', 'pass'||i, 'User '||i)
+        RETURNING user_id INTO returned_user_id;
+
+        FOR j IN 1..500000 LOOP
+            INSERT INTO posts (user_id, title, description)
+            VALUES (returned_user_id, 'Title '||j, 'Description for post '||j);
+        END LOOP;
+    END LOOP;
+END $$;
+
+
+```
+
+- How to analyze your query 
+```
+Explain Analyze <your-query>
+
+```
+- How to create a index?
+- We need to see the constarints based on that only we will create an `index`
+
+```
+create index <index_name_should_be_unique> on <table_name> (<constraints>);
+```
+- Below is the example of `Index`
+
+
+
+
+
+```
+SELECT * FROM registry.posts
+ORDER BY post_id ASC 
+ Explain Analyze select * from registry.posts where user_id=3;
+-- create index idx_user_id on registry.posts (user_id);
+CREATE INDEX idx_user_id ON registry.posts (user_id);
+
+```
