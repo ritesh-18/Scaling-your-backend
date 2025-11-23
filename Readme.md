@@ -166,3 +166,73 @@ ORDER BY post_id ASC
 CREATE INDEX idx_user_id ON registry.posts (user_id);
 
 ```
+
+
+
+### Lets talk about Normalization
+- The process of removing redundancy from your database;
+- Redundant data means something that is already exist but again you are storing in your db ;
+
+
+- In DB , `relationships` exist btw the table(if RDBMS) , 
+- It is nothings but a reference of one table with other , it is useful to get the data which is present in multiple table;
+- Types of `relationship`
+    -  one -> one
+    -  one -> many
+    -  many   -> many
+    -  many   -> one
+
+- Normalization is a systematic approach to organizing data in a database to reduce redundancy and improve data integrity. It involves breaking down a database into multiple tables and defining relationships between them based on a set of rules or normal forms. By following these normal forms, we can eliminate redundant data and ensure that data is stored in a logical and efficient manner.
+
+
+- ### Redundancy
+
+Redundant data refers to the duplication of data across multiple tables or records within a database. This can lead to several issues, such as:
+
+1. **Data Inconsistency**: If the same data is stored in multiple places, updating it in one location but not the others can lead to inconsistent data.
+2. **Wasted Storage Space**: Redundant data takes up unnecessary storage space, which can become problematic as the database grows.
+3. **Update Anomalies**: When redundant data needs to be updated, multiple updates are required, increasing the risk of errors and inconsistencies.
+4. **Insertion Anomalies**: In some cases, it may not be possible to insert new data due to the lack of certain information required by the database structure.
+5. **Deletion Anomalies**: Deleting data from one table may inadvertently delete related data from another table, leading to data loss.
+
+To illustrate the concept of redundancy, let's consider the example provided:
+```
+users
++--------+----------+
+| user_id| username |
++--------+----------+
+|      1 | john     |
+|      2 | jane     |
++--------+----------+
+
+user_metadata
++--------+----------+------------+
+| user_id| name     | email      |
++--------+----------+------------+
+|      1 | John Doe | john@email.com |
+|      2 | Jane Smith| jane@email.com|
++--------+----------+------------+
+
+orders
++----------+----------+------------+
+| order_id | user_id  | name       |
++----------+----------+------------+
+|        1 |        1 | John Doe   |
+|        2 |        2 | Jane Smith |
++----------+----------+------------+
+```
+- In this example, the name column in the orders table is redundant because it duplicates the information already present in the user_metadata table. This redundancy can lead to data inconsistencies if the name is updated in one table but not the other.
+
+- ### Normal Forms
+
+   - When analyzing a database schema, you can identify its level of normalization based on the following normal forms:
+
+    1. **First Normal Form (1NF)**
+    2. **Second Normal Form (2NF)**
+    3. **Third Normal Form (3NF)**
+    4. **Boyce-Codd Normal Form (BCNF)**
+    5. **Fourth Normal Form (4NF)**
+    6. **Fifth Normal Form (5NF)**
+
+   - In practice, most database designs aim to reach the Third Normal Form (3NF) or the Boyce-Codd Normal Form (BCNF). Going beyond these forms can lead to excessive joins and potentially impact performance.
+   
