@@ -14,7 +14,7 @@
 
 
 ```
-Why most requests go to the same PID?
+Why most requests go to the same PID? // when we have created clusters
 Reason 1: Linux does NOT use round-robin load balancing anymore
 
 Before Node.js v6, the cluster module used a built-in round-robin algorithm.
